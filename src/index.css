@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand color palette — indigo/blue travel theme */
+  --color-brand-50: #f0f4ff;
+  --color-brand-100: #e2eaff;
+  --color-brand-200: #c8d7fe;
+  --color-brand-300: #a5b8fc;
+  --color-brand-400: #7c94f8;
+  --color-brand-500: #5570f1;
+  --color-brand-600: #3d52e6;
+  --color-brand-700: #3240cc;
+  --color-brand-800: #2a36a5;
+  --color-brand-900: #283483;
+  --color-brand-950: #1a1f4d;
+
+  /* Typography */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

@@ -5,6 +5,8 @@ import { PATHS } from './paths'
 import MainLayout from '../components/layout/MainLayout'
 import AuthLayout from '../components/layout/AuthLayout'
 import SharedTripLayout from '../components/layout/SharedTripLayout'
+import RequireAuth from '../components/layout/RequireAuth'
+import GuestOnlyRoute from '../components/layout/GuestOnlyRoute'
 
 // Pages
 import DashboardPage from '../pages/DashboardPage'
@@ -21,23 +23,27 @@ export default function AppRoutes() {
       {/* Root → Dashboard */}
       <Route path={PATHS.HOME} element={<Navigate to={PATHS.DASHBOARD} replace />} />
 
-      {/* Auth pages — minimal header, centered content */}
-      <Route element={<AuthLayout />}>
-        <Route path={PATHS.LOGIN} element={<LoginPage />} />
-        <Route path={PATHS.SIGNUP} element={<SignupPage />} />
+      {/* Auth pages — redirect signed-in users away */}
+      <Route element={<GuestOnlyRoute />}>
+        <Route element={<AuthLayout />}>
+          <Route path={PATHS.LOGIN} element={<LoginPage />} />
+          <Route path={PATHS.SIGNUP} element={<SignupPage />} />
+        </Route>
       </Route>
 
-      {/* Public shared trip — minimal public header */}
+      {/* Public shared trip — no auth required */}
       <Route element={<SharedTripLayout />}>
         <Route path={PATHS.SHARED_TRIP} element={<SharedTripPage />} />
       </Route>
 
-      {/* Protected app pages — sticky navbar + responsive sidebar */}
-      <Route element={<MainLayout />}>
-        <Route path={PATHS.DASHBOARD} element={<DashboardPage />} />
-        <Route path={PATHS.TRIP_DETAILS} element={<TripDetailsPage />} />
-        <Route path={PATHS.CREATE_TRIP} element={<CreateTripPage />} />
-        <Route path={PATHS.PROFILE} element={<ProfilePage />} />
+      {/* Protected app pages — requires sign-in */}
+      <Route element={<RequireAuth />}>
+        <Route element={<MainLayout />}>
+          <Route path={PATHS.DASHBOARD} element={<DashboardPage />} />
+          <Route path={PATHS.TRIP_DETAILS} element={<TripDetailsPage />} />
+          <Route path={PATHS.CREATE_TRIP} element={<CreateTripPage />} />
+          <Route path={PATHS.PROFILE} element={<ProfilePage />} />
+        </Route>
       </Route>
     </Routes>
   )

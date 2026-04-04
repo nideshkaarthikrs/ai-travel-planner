@@ -42,4 +42,12 @@ if (isFirebaseConfigured) {
   )
 }
 
+/**
+ * Returns true when the Firestore instance was successfully initialised.
+ * Use this to gate any code that reads from or writes to Firestore.
+ */
+export function isFirestoreAvailable() {
+  return isFirebaseConfigured && db !== null
+}
+
 export { app, auth, db }

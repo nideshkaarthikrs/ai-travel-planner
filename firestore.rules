@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── User profiles ─────────────────────────────────────────────────────────
+    // Each authenticated user may read and write only their own document.
+    // The document path must match the currently signed-in user's UID.
+    match /users/{userId} {
+      // Allow read/write only when the requesting user owns the document.
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // Optionally restrict the shape of writes so clients cannot add
+      // arbitrary top-level fields.  Uncomment when the schema is stable.
+      //
+      // allow write: if request.auth != null
+      //   && request.auth.uid == userId
+      //   && request.resource.data.keys().hasOnly([
+      //       'name', 'email', 'photoURL', 'preferences',
+      //       'createdAt', 'updatedAt'
+      //     ]);
+    }
+
+    // ── Default: deny everything else ────────────────────────────────────────
+    // Any collection not explicitly matched above is implicitly denied, but
+    // we make this explicit for clarity.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
